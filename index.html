@@ -1,115 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10131b"><title>Shinobi Chronicles — Naruto RPG</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Shinobi Chronicles RPG</title>
 <style>
-:root{--bg:#0d1119;--panel:#171d29;--panel2:#202838;--line:#303b4d;--text:#edf1f7;--muted:#a3afc1;--accent:#d97735;--accent2:#e7a15f;--green:#75c69b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293449 0,#0d1119 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#101722ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-weight:900;letter-spacing:1.4px;font-size:14px}.brand span{color:var(--accent2)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
-button,select,input,textarea{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 12px;border-radius:11px;cursor:pointer}button.primary{background:linear-gradient(135deg,#a94f24,#e18a43);border:0;color:#fff;font-weight:750}button:disabled{opacity:.45;cursor:default}
-main{max-width:1050px;margin:auto;padding:14px;display:grid;gap:13px}.hero{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(100deg,#121b2aee,#172131d9),url('') center/cover;padding:20px;position:relative}
-.hero:after{content:"忍";position:absolute;right:18px;top:-25px;font-size:140px;color:#ffffff08;font-weight:900;pointer-events:none}.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{margin:5px 0;font-size:clamp(23px,5vw,36px);line-height:1.1}.hero p{color:var(--muted);max-width:600px;margin:8px 0 0}
-.grid{display:grid;grid-template-columns:1fr;gap:13px}.panel{background:#151c28eF;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.panel h2{font-size:14px;margin:0 0 11px;letter-spacing:.5px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{display:grid;gap:5px;flex:1;min-width:130px}.field label,.muted{font-size:12px;color:var(--muted)}select,input,textarea{width:100%;background:#0e1520;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}textarea{resize:vertical;min-height:88px}.status{font-size:11px;color:var(--green);margin-top:7px}
-.chat{display:flex;flex-direction:column;gap:10px;min-height:270px;max-height:52vh;overflow:auto;padding:3px 2px}.msg{border:1px solid var(--line);background:#101722;border-radius:13px;padding:11px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{border-color:#79502f;background:#241c19}.msg .who{font-size:10px;color:var(--accent2);font-weight:800;letter-spacing:1px;margin-bottom:5px}.msg.user .who{color:#e9b27e}.msg p{margin:0}.typing{color:var(--muted);font-style:italic;padding:8px}
-.composer{display:grid;gap:8px}.composer textarea{min-height:95px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#0e1520;border:1px solid var(--line);border-radius:11px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:16px}.savebar{display:flex;gap:7px;flex-wrap:wrap}.savebar button{font-size:12px;padding:8px 10px}.foot{color:var(--muted);font-size:11px;text-align:center;padding:5px 0 20px}
-@media(min-width:760px){main{padding:22px}.grid{grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr)}.hero{padding:28px}.chat{max-height:60vh}.side{display:grid;align-content:start;gap:13px}}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#1b2740;--line:#2b3955;--text:#edf2ff;--muted:#9eacc6;--gold:#d6ad63;--red:#b95d65;--green:#67b58c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2945 0,#0b1020 55%);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);background:#0b1020cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.wrap{max-width:900px;margin:auto}h1{font-size:21px;letter-spacing:.08em;margin:0;color:var(--gold)}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:8px;overflow:auto;padding:13px 0 0;scrollbar-width:none}nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:10px;font-weight:600;white-space:nowrap}nav button.active{background:var(--gold);color:#171717;border-color:var(--gold)}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}.panel{background:linear-gradient(145deg,var(--panel),#111a2c);border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 10px 30px #0002}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 7px;color:var(--gold)}p{margin:7px 0;color:#d7e0f2}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);padding:12px;border-radius:11px;border:1px solid var(--line)}.stat b{display:block;font-size:18px;color:var(--gold)}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,textarea,select{width:100%;background:#0d1526;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);font:inherit}textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn.primary{background:var(--gold);color:#171717;border-color:var(--gold)}.btn.danger{border-color:#75424b;color:#ffb7bd}.btn:active,nav button:active{transform:scale(.98)}
+.tab{display:none}.tab.active{display:block}.notice{padding:12px;border-left:3px solid var(--gold);background:#d6ad6312;border-radius:7px;color:#e7d8b9;font-size:13px;margin:12px 0}.story{white-space:pre-wrap;line-height:1.7;background:#0d1526;padding:14px;border-radius:10px;min-height:120px}.list{padding-left:19px;color:#d7e0f2}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);font-size:12px;margin:2px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}header{padding-top:16px}.panel{padding:14px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">SHINOBI <span>CHRONICLES</span></div><div class="sub">NARUTO RPG · PERSONAL CAMPAIGN</div></div><button id="settingsBtn">⚙ Настройки</button></header>
+<header><div class="wrap">
+<h1>SHINOBI CHRONICLES RPG</h1><div class="sub">ТВОЯ ИСТОРИЯ. ТВОИ РЕШЕНИЯ. ТВОЙ МИР ШИНОБИ.</div>
+<nav>
+<button class="active" data-tab="home">Главная</button><button data-tab="story">История</button><button data-tab="character">Персонаж</button><button data-tab="journal">Журнал</button><button data-tab="ai">ИИ и настройки</button><button data-tab="saves">Сохранения</button>
+</nav></div></header>
 <main>
-<section class="hero"><div class="eyebrow">YOUR STORY · YOUR CHOICES</div><h1>Мир шиноби ждёт.</h1><p>Одна кампания. Три возможных ведущих. Бесплатный ручной режим: копируй ход в выбранный ИИ и возвращай его ответ сюда.</p></section>
-<section class="panel">
-<h2>ВЕДУЩИЙ ИГРЫ</h2>
-<div class="row">
-<div class="field"><label for="provider">Выбрать ИИ</label><select id="provider"><option value="openai">ChatGPT / OpenAI</option><option value="anthropic">Claude / Anthropic</option><option value="venice">Venice AI</option></select></div>
-<div class="field"><label for="model">Модель (необязательно)</label><input id="model" placeholder="Модель по умолчанию"></div>
-</div><div class="status" id="providerStatus">Выбран ведущий: ChatGPT / OpenAI</div>
-</section>
+<section id="home" class="tab active">
+<div class="panel"><h2>Добро пожаловать в Shinobi Chronicles</h2><p>Единое место для твоей Naruto RPG: история, персонаж, заметки, баланс и сохранения.</p><div class="notice">Это первая рабочая версия интерфейса. Данные сохраняются в браузере этого устройства. Подключение Claude и Venice добавим следующим этапом через защищённый сервер — API-ключи нельзя безопасно хранить в открытом HTML.</div></div>
 <div class="grid">
-<section class="panel">
-<h2>ИГРОВАЯ СЦЕНА</h2><div class="chat" id="chat"></div>
-<div class="composer"><textarea id="prompt" placeholder="Что делает или говорит твоя Хинатсу?..."></textarea>
-<div class="actions"><button class="primary" id="sendBtn">Подготовить ход</button><button id="continueBtn">Попросить продолжение</button></div>
-<div class="field"><label for="handoff">Текст для выбранного ИИ — скопируй и вставь в ChatGPT, Claude или Venice</label><textarea id="handoff" readonly placeholder="Здесь появится подготовленный запрос..."></textarea></div>
-<div class="actions"><button id="copyBtn" class="primary">Скопировать запрос</button></div>
-<div class="field"><label for="reply">Вставь сюда ответ ведущего</label><textarea id="reply" placeholder="Скопируй ответ ИИ и вставь сюда..."></textarea></div>
-<div class="actions"><button id="addReplyBtn" class="primary">Добавить ответ в историю</button></div>
-<div class="muted">Смена ведущего не удаляет историю. API-ключи и оплата не нужны.</div></div>
-</section>
-<aside class="side">
-<section class="panel"><h2>СОСТОЯНИЕ КАМПАНИИ</h2><div class="stats">
-<div class="stat"><small>Персонаж</small><b id="character">Хинатсу</b></div>
-<div class="stat"><small>Возраст</small><b>18</b></div>
-<div class="stat"><small>Режим</small><b>Shippuden AU</b></div>
-<div class="stat"><small>Баланс</small><b id="money">Не задан</b></div>
-</div><div class="field" style="margin-top:10px"><label for="notes">Заметки / состояние мира</label><textarea id="notes" placeholder="Место, дата, важные факты, текущие цели..."></textarea></div></section>
-<section class="panel"><h2>СОХРАНЕНИЯ</h2><div class="savebar"><button id="saveBtn">Сохранить</button><button id="exportBtn">Экспорт JSON</button><button id="importBtn">Импорт JSON</button><button id="clearBtn">Новая кампания</button><input type="file" id="fileInput" accept="application/json" hidden></div><div class="status" id="saveStatus">Автосохранение включено на этом устройстве.</div></section>
-<section class="panel"><h2>ПРАВИЛА КАМПАНИИ</h2><div class="muted">• Игрок управляет только Хинатсу.<br>• Каноничные персонажи сохраняют силу и характер.<br>• Последствия решений остаются в истории.<br>• В конце каждой сцены — минимум 5 вариантов действий.<br>• Учитывать деньги, инвентарь, ранения и отношения.</div></section>
-</aside>
+<div class="stat"><span class="muted">Персонаж</span><b id="homeName">Хинатсу</b><span class="muted">Главная героиня</span></div>
+<div class="stat"><span class="muted">Баланс</span><b id="homeMoney">0 рё</b><span class="muted">Текущий запас</span></div>
+<div class="stat"><span class="muted">Глава</span><b id="homeChapter">Не задана</b><span class="muted">Текущий этап истории</span></div>
+<div class="stat"><span class="muted">Сохранение</span><b id="saveStatus">Локально</b><span class="muted">На этом устройстве</span></div>
 </div>
-<div class="foot">Бесплатный ручной режим: история хранится в браузере этого устройства. Никакие API-ключи не нужны.</div>
+<div class="panel" style="margin-top:14px"><h2>Быстрый старт</h2><p class="muted">Заполни карточку персонажа и добавь текущую сцену. Затем сохрани резервную копию во вкладке «Сохранения».</p><div class="actions"><button class="btn primary" onclick="showTab('character')">Настроить персонажа</button><button class="btn" onclick="showTab('story')">Открыть историю</button></div></div>
+</section>
+<section id="story" class="tab">
+<div class="panel"><h2>Текущая история</h2><label for="chapter">Название главы / место</label><input id="chapter" placeholder="Например: Дорога к границе Страны Огня"><label for="storyText">Последняя сцена и важные события</label><textarea id="storyText" placeholder="Вставь сюда актуальное состояние RPG, последнюю сцену или краткое сохранение..."></textarea><div class="actions"><button class="btn primary" onclick="saveFields()">Сохранить историю</button></div></div>
+<div class="panel"><h2>Правила кампании</h2><ul class="list"><li>Игрок полностью управляет решениями и действиями Хинатсу.</li><li>Ведущий управляет миром, последствиями и NPC.</li><li>Канонические персонажи сохраняют силу, характер и самостоятельность.</li><li>Способности Хинатсу раскрываются постепенно; у техник есть ограничения, цена и контрмеры.</li><li>В конце каждой сцены — не менее пяти вариантов действий, но можно предложить свой.</li><li>Вести последовательный учёт денег, предметов, событий и противников.</li></ul></div>
+</section>
+<section id="character" class="tab">
+<div class="panel"><h2>Карточка персонажа</h2><label for="charName">Имя</label><input id="charName" value="Хинатсу"><div class="grid"><div><label for="age">Возраст</label><input id="age" value="18"></div><div><label for="height">Рост</label><input id="height" value="170 см"></div></div><label for="appearance">Внешность</label><textarea id="appearance">Длинные чёрные волосы. Хрупкое, неприметное первое впечатление. Ринне-Шаринган скрывает иллюзией.</textarea><label for="abilities">Способности и ограничения</label><textarea id="abilities">Ринне-Шаринган, пространственно-временные техники, гендзюцу, поглощение чакры и контроль измерений. Силы раскрываются постепенно; каждой технике нужны пределы, цена и способы противодействия.</textarea><div class="grid"><div><label for="money">Баланс (рё)</label><input id="money" type="number" value="0"></div><div><label for="location">Текущее местоположение</label><input id="location" placeholder="Не задано"></div></div><label for="inventory">Инвентарь</label><textarea id="inventory" placeholder="Оружие, снаряжение, медикаменты..."></textarea><div class="actions"><button class="btn primary" onclick="saveFields()">Сохранить персонажа</button></div></div>
+</section>
+<section id="journal" class="tab">
+<div class="panel"><h2>Журнал событий</h2><label for="journalText">Важные события, NPC, враги, обещания и последствия</label><textarea id="journalText" placeholder="Добавляй сюда события по мере прохождения..."></textarea><div class="actions"><button class="btn primary" onclick="saveFields()">Сохранить журнал</button></div></div>
+</section>
+<section id="ai" class="tab">
+<div class="panel"><h2>Подключение ИИ</h2><p>Здесь будут настройки провайдеров и выбор модели для разных задач.</p><div class="stat"><h3>Claude</h3><span class="pill">Основной ведущий</span><p class="muted">Планируемое подключение для ведения длинных RPG-сцен и NPC.</p></div><div class="stat" style="margin-top:10px"><h3>Venice AI</h3><span class="pill">Дополнительный режим</span><p class="muted">Отдельный провайдер для задач, которые ты решишь ему поручить.</p></div><div class="stat" style="margin-top:10px"><h3>ChatGPT</h3><span class="pill">Помощник и связующее звено</span><p class="muted">Помощь с правилами, структурой сохранений, настройкой сайта и переносом контекста.</p></div><div class="notice">Пока это макет настроек, а не активные подключения. Не вставляй сюда API-ключи и не отправляй их в чат. Для реальной работы сделаем небольшой защищённый сервер, который будет хранить ключи вне сайта.</div></div>
+</section>
+<section id="saves" class="tab">
+<div class="panel"><h2>Сохранения и перенос игры</h2><p class="muted">Сайт автоматически хранит текущие поля в браузере. Для переноса на другое устройство скачай файл резервной копии.</p><div class="actions"><button class="btn primary" onclick="exportSave()">Скачать сохранение</button><button class="btn" onclick="document.getElementById('importFile').click()">Загрузить сохранение</button><button class="btn danger" onclick="resetData()">Очистить данные</button></div><input id="importFile" type="file" accept="application/json" hidden onchange="importSave(event)"><p id="saveMessage" class="muted" aria-live="polite"></p></div>
+</section>
+<footer>Shinobi Chronicles RPG · ранняя версия · данные хранятся локально в браузере</footer>
 </main>
-<dialog id="settings" style="max-width:520px;width:calc(100% - 28px);background:#151c28;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px">
-<h2 style="margin-top:0">Подключение ИИ</h2><p class="muted">Ключи добавляются на сервере в файл .env. Не вставляй секретные API-ключи в этот браузерный интерфейс.</p>
-<p class="muted">После настройки сервера здесь появится статус подключения. Инструкция находится в README.</p><button id="closeSettings" class="primary">Понятно</button>
-</dialog>
 <script>
-const $=id=>document.getElementById(id);
-const initial={
- provider:"openai", model:"", notes:"",
- messages:[{role:"assistant",provider:"system",content:"Кампания готова к началу. Выбери ведущего и отправь первый ход. Для продолжения старой кампании импортируй сохранение JSON."}],
- character:"Хинатсу", money:"Не задан"
-};
-let state=load();
-function load(){try{return JSON.parse(localStorage.getItem("shinobi_campaign"))||structuredClone(initial)}catch{return structuredClone(initial)}}
-function persist(){localStorage.setItem("shinobi_campaign",JSON.stringify(state));$("saveStatus").textContent="Сохранено автоматически · "+new Date().toLocaleTimeString();}
-function render(){
- $("provider").value=state.provider||"openai";$("model").value=state.model||"";$("notes").value=state.notes||"";$("character").textContent=state.character||"Хинатсу";$("money").textContent=state.money||"Не задан";
- $("providerStatus").textContent="Выбран ведущий: "+({openai:"ChatGPT / OpenAI",anthropic:"Claude / Anthropic",venice:"Venice AI"}[state.provider]);
- $("chat").innerHTML="";
- (state.messages||[]).forEach(m=>{let el=document.createElement("div");el.className="msg "+(m.role==="user"?"user":"");let who=document.createElement("div");who.className="who";who.textContent=m.role==="user"?"ХИНАТСУ / ИГРОК":(m.provider||"ВЕДУЩИЙ").toUpperCase();let p=document.createElement("p");p.textContent=m.content;el.append(who,p);$("chat").append(el)});
- $("chat").scrollTop=$("chat").scrollHeight;
-}
-function save(){state.provider=$("provider").value;state.model=$("model").value;state.notes=$("notes").value;persist();render()}
-$("provider").onchange=()=>{state.provider=$("provider").value;persist();render()};
-$("model").onchange=()=>{state.model=$("model").value;persist()};
-$("notes").onchange=()=>{state.notes=$("notes").value;persist()};
-function systemPrompt(){return `Ты — ведущий серьёзной долгосрочной RPG по мотивам Naruto Shippuden в альтернативной взрослой временной линии. Игрок управляет только Хинатсу, 18 лет. Ты управляешь миром и NPC. Не решай за Хинатсу её мысли, слова или действия. Каноничные персонажи сильны, опасны, умны и действуют в соответствии с характером; не делай их доверчивыми или слабыми ради героини. Сила Хинатсу раскрывается постепенно; у техник есть пределы, цена и контрмеры. Мир имеет последствия, угрозы, интриги и морально сложные решения. В конце каждой сцены предложи не менее пяти вариантов действий, сохраняя возможность свободного действия. Веди непрерывный учёт ранений, снаряжения, денег, отношений и событий. Если баланс неизвестен — не выдумывай его. Пиши по-русски, атмосферно, с деталями восприятия. Общие заметки кампании: ${state.notes||"Пока нет."}.`;
-}
-function makeHandoff(actionText){
- const history=(state.messages||[]).slice(-24).map(m=>`${m.role==="user"?"ХИНАТСУ / ИГРОК":(m.provider||"ВЕДУЩИЙ")}:\n${m.content}`).join("\n\n---\n\n");
- const provider=({openai:"ChatGPT",anthropic:"Claude",venice:"Venice AI"}[state.provider]||"выбранный ИИ");
- return `Ты — ${provider}, ведущий долгосрочной RPG. Продолжай кампанию, используя переданную историю и правила.\n\nПРАВИЛА КАМПАНИИ:\n${systemPrompt()}\n\nПОСЛЕДНЯЯ ИСТОРИЯ (до 24 сообщений):\n${history||"Кампания только начинается."}\n\nНОВЫЙ ХОД ИГРОКА / ЗАДАНИЕ:\n${actionText}\n\nОтветь по-русски. Не управляй Хинатсу вместо игрока. В конце сцены предложи не менее пяти вариантов действий.`;
-}
-function prepare(text){
- if(!text.trim())return;
- state.messages.push({role:"user",provider:"player",content:text});
- $("prompt").value="";persist();render();
- $("handoff").value=makeHandoff(text);
- $("saveStatus").textContent="Запрос подготовлен. Скопируй его и отправь выбранному ИИ.";
-}
-$("sendBtn").onclick=()=>prepare($("prompt").value);
-$("continueBtn").onclick=()=>prepare("Продолжи текущую сцену с учётом истории. Не управляй действиями Хинатсу; дождись решения игрока.");
-$("copyBtn").onclick=async()=>{
- const value=$("handoff").value;if(!value){alert("Сначала нажми «Подготовить ход» или «Попросить продолжение».");return;}
- try{await navigator.clipboard.writeText(value);$("saveStatus").textContent="Запрос скопирован. Теперь вставь его в выбранный ИИ.";}
- catch{ $("handoff").focus();$("handoff").select();document.execCommand("copy");$("saveStatus").textContent="Выделенный запрос готов к копированию."; }
-};
-$("addReplyBtn").onclick=()=>{
- const value=$("reply").value.trim();if(!value){alert("Сначала вставь ответ ведущего.");return;}
- state.messages.push({role:"assistant",provider:({openai:"ChatGPT",anthropic:"Claude",venice:"Venice AI"}[state.provider]),content:value});
- $("reply").value="";$("handoff").value="";persist();render();$("saveStatus").textContent="Ответ добавлен в общую историю кампании.";
-};
-$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();prepare($("prompt").value)}});
-$("saveBtn").onclick=()=>{save();$("saveStatus").textContent="Кампания сохранена."};
-$("exportBtn").onclick=()=>{save();let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="shinobi-campaign-save.json";a.click();URL.revokeObjectURL(a.href)};
-$("importBtn").onclick=()=>$("fileInput").click();
-$("fileInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.messages))throw Error("Неверный формат сохранения");state={...structuredClone(initial),...x};persist();render();$("saveStatus").textContent="Сохранение загружено."}catch(err){alert("Не удалось загрузить: "+err.message)}e.target.value=""};
-$("clearBtn").onclick=()=>{if(confirm("Создать новую кампанию? Сначала экспортируй старое сохранение, если хочешь его оставить.")){state=structuredClone(initial);persist();render()}};
-$("settingsBtn").onclick=()=>$("settings").showModal();$("closeSettings").onclick=()=>$("settings").close();
-render();
+const ids=['chapter','storyText','charName','age','height','appearance','abilities','money','location','inventory','journalText'];
+const defaults={chapter:'',storyText:'',charName:'Хинатсу',age:'18',height:'170 см',appearance:'Длинные чёрные волосы. Хрупкое, неприметное первое впечатление. Ринне-Шаринган скрывает иллюзией.',abilities:'Ринне-Шаринган, пространственно-временные техники, гендзюцу, поглощение чакры и контроль измерений. Силы раскрываются постепенно; каждой технике нужны пределы, цена и способы противодействия.',money:'0',location:'',inventory:'',journalText:''};
+let data={...defaults};
+function load(){try{const saved=JSON.parse(localStorage.getItem('shinobiRpgSave')||'{}');data={...defaults,...saved}}catch(e){data={...defaults}}ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=data[id]??defaults[id]});updateHome()}
+function saveFields(){ids.forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value});localStorage.setItem('shinobiRpgSave',JSON.stringify(data));updateHome();document.getElementById('saveMessage').textContent='Сохранено на этом устройстве.'}
+function updateHome(){document.getElementById('homeName').textContent=data.charName||'—';document.getElementById('homeMoney').textContent=(Number(data.money)||0).toLocaleString('ru-RU')+' рё';document.getElementById('homeChapter').textContent=data.chapter||'Не задана';document.getElementById('saveStatus').textContent='Локально'}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function exportSave(){saveFields();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shinobi-chronicles-save.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('saveMessage').textContent='Файл сохранения подготовлен.'}
+function importSave(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);data={...defaults,...obj};localStorage.setItem('shinobiRpgSave',JSON.stringify(data));load();document.getElementById('saveMessage').textContent='Сохранение загружено.'}catch(err){document.getElementById('saveMessage').textContent='Не удалось прочитать файл сохранения.'}};r.readAsText(f);e.target.value=''}
+function resetData(){if(!confirm('Точно очистить сохранённые данные этого сайта на этом устройстве?'))return;localStorage.removeItem('shinobiRpgSave');data={...defaults};load();document.getElementById('saveMessage').textContent='Локальные данные очищены.'}
+load();
 </script>
-</body></html>
+</body>
+</html>
